@@ -99,13 +99,13 @@ double optionPrice(Option *option)
 	}
 	if (option->type == CALL)
 	{
-		double z = (log(k / s0) - (mu - (sig * sig) / 2) * t) / (sig * sqrt(t));
+		double z = (log(k / s0) - (mu - ((sig * sig) / 2)) * t) / (sig * sqrt(t));
 		double c = s0 * exp(mu * t) * PHI(-z + sig * sqrt(t)) - k * PHI(-z);
 		return c;
 	}
 	else if (option->type == PUT)
 	{
-		double z = (log(k / s0) - (mu - (sig * sig) / 2) * t) / (sig * sqrt(t));
+		double z = (log(k / s0) - (mu - ((sig * sig) / 2)) * t) / (sig * sqrt(t));
 		double p = k * PHI(z) - s0 * exp(mu * t) * PHI(z - sig * sqrt(t));
 		return p;
 	}
@@ -204,7 +204,6 @@ double clientCDF_X1X2(InsuredClient *client, double x)
 	localClient = client;
 
 	return integrate_dx(localPDF_X1X2, 0, x, pfa_dt, &pfaQF);
-	// return PHI(x);
 }
 
 /* Cumulative distribution function (CDF) of variable S.
